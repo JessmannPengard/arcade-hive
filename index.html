@@ -161,6 +161,11 @@
       shape-rendering: crispEdges;
     }
 
+    .game-icon.icon-svg {
+      background: transparent;
+      border: none;
+    }
+
     .game-title {
       font-size: 1.6rem;
       font-weight: bold;
@@ -349,6 +354,7 @@
     <div class="cabecera">
       <h1 class="titulo-principal">ARCADE HIVE</h1>
       <div class="subtitulo">CLÁSICOS REIMAGINADOS | INSERT COIN</div>
+      <p class="creditos">Desarrollado íntegramente con IA.</p>
     </div>
 
     <div class="descripcion-catalogo">
@@ -383,13 +389,18 @@
         id: "arkanoid_1986",
         title: "ARKANOID (1986)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#061024"/>
-            <rect x="3" y="6" width="8" height="4" fill="#ff7a66"/>
-            <rect x="11" y="6" width="8" height="4" fill="#ffd06a"/>
-            <rect x="19" y="6" width="10" height="4" fill="#71d6ff"/>
-            <rect x="4" y="22" width="24" height="3" fill="#d6dcef"/>
-            <rect x="14" y="16" width="4" height="4" fill="#ffffff"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="3" width="4" height="2" fill="#ff6c58"/>
+            <rect x="6" y="3" width="4" height="2" fill="#ff9958"/>
+            <rect x="10" y="3" width="4" height="2" fill="#ffd15f"/>
+            <rect x="14" y="3" width="4" height="2" fill="#6dff7b"/>
+            <rect x="18" y="3" width="4" height="2" fill="#58c9ff"/>
+            <rect x="12" y="9" width="1" height="1" fill="#ffffff"/>
+            <rect x="11" y="10" width="1" height="1" fill="#eaf4ff"/>
+            <rect x="12" y="10" width="1" height="1" fill="#ffffff"/>
+            <rect x="13" y="10" width="1" height="1" fill="#eaf4ff"/>
+            <rect x="8" y="18" width="8" height="2" fill="#e0e6ff"/>
+            <rect x="7" y="19" width="10" height="1" fill="#a8b5d4"/>
           </svg>
         `,
         shortDesc: "Rompeladrillos con power-ups.",
@@ -400,15 +411,19 @@
         id: "bubble_bobble_1986",
         title: "BUBBLE BOBBLE (1986)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#141d62"/>
-            <rect x="8" y="8" width="16" height="14" fill="#67f27a"/>
-            <rect x="10" y="10" width="3" height="3" fill="#ffffff"/>
-            <rect x="19" y="10" width="3" height="3" fill="#ffffff"/>
-            <rect x="12" y="14" width="8" height="3" fill="#8fe6ff"/>
-            <rect x="7" y="20" width="6" height="3" fill="#67f27a"/>
-            <rect x="19" y="20" width="6" height="3" fill="#67f27a"/>
-            <circle cx="24" cy="7" r="3" fill="#9de9ff"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="4" width="10" height="1" fill="#6df36e"/>
+            <rect x="6" y="5" width="12" height="8" fill="#6df36e"/>
+            <rect x="7" y="13" width="10" height="2" fill="#6df36e"/>
+            <rect x="8" y="6" width="3" height="3" fill="#ffffff"/>
+            <rect x="13" y="6" width="3" height="3" fill="#ffffff"/>
+            <rect x="9" y="7" width="1" height="1" fill="#173e22"/>
+            <rect x="14" y="7" width="1" height="1" fill="#173e22"/>
+            <rect x="10" y="10" width="4" height="1" fill="#9fe6ff"/>
+            <rect x="6" y="15" width="4" height="3" fill="#6df36e"/>
+            <rect x="14" y="15" width="4" height="3" fill="#6df36e"/>
+            <rect x="18" y="3" width="3" height="3" fill="#9de9ff"/>
+            <rect x="19" y="4" width="1" height="1" fill="#ecfcff"/>
           </svg>
         `,
         shortDesc: "Plataformas de una pantalla, burbujas y enemigos por rondas.",
@@ -419,13 +434,18 @@
         id: "digdug_1982",
         title: "DIG DUG (1982)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#6f3f1b"/>
-            <rect x="2" y="4" width="28" height="8" fill="#875025"/>
-            <rect x="6" y="14" width="10" height="10" fill="#68a1ff"/>
-            <rect x="16" y="17" width="8" height="3" fill="#ffe8a2"/>
-            <rect x="22" y="14" width="6" height="8" fill="#f47b64"/>
-            <rect x="12" y="24" width="14" height="3" fill="#0e1d34"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="5" width="7" height="8" fill="#68a1ff"/>
+            <rect x="5" y="6" width="2" height="2" fill="#ffffff"/>
+            <rect x="8" y="6" width="2" height="2" fill="#ffffff"/>
+            <rect x="6" y="7" width="1" height="1" fill="#2b476d"/>
+            <rect x="9" y="7" width="1" height="1" fill="#2b476d"/>
+            <rect x="11" y="8" width="5" height="1" fill="#ffe8a2"/>
+            <rect x="15" y="7" width="5" height="5" fill="#f47b64"/>
+            <rect x="17" y="8" width="1" height="1" fill="#ffffff"/>
+            <rect x="13" y="12" width="7" height="1" fill="#0e1d34"/>
+            <rect x="2" y="16" width="20" height="2" fill="#7b4720"/>
+            <rect x="3" y="18" width="18" height="1" fill="#9a5a2a"/>
           </svg>
         `,
         shortDesc: "Excava túneles y derrota enemigos.",
@@ -436,14 +456,15 @@
         id: "donkey_kong_1981",
         title: "DONKEY KONG (1981)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#100d22"/>
-            <rect x="3" y="7" width="26" height="3" fill="#ff4a6a"/>
-            <rect x="6" y="19" width="20" height="3" fill="#ff4a6a"/>
-            <rect x="10" y="10" width="10" height="8" fill="#8b4f2d"/>
-            <rect x="19" y="9" width="5" height="6" fill="#f9c27f"/>
-            <rect x="4" y="23" width="8" height="7" fill="#9b5d2f"/>
-            <rect x="5" y="25" width="6" height="2" fill="#d59557"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="2" fill="#ff4a6a"/>
+            <rect x="4" y="12" width="14" height="2" fill="#ff4a6a"/>
+            <rect x="7" y="5" width="7" height="6" fill="#8b4f2d"/>
+            <rect x="8" y="6" width="5" height="3" fill="#d39a72"/>
+            <rect x="10" y="7" width="1" height="1" fill="#2e1b12"/>
+            <rect x="15" y="5" width="3" height="4" fill="#f9c27f"/>
+            <rect x="3" y="16" width="6" height="5" fill="#9b5d2f"/>
+            <rect x="4" y="17" width="4" height="2" fill="#d59557"/>
           </svg>
         `,
         shortDesc: "Plataformas y barriles.",
@@ -454,14 +475,16 @@
         id: "frogger_1981",
         title: "FROGGER (1981)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#1d487d"/>
-            <rect y="20" width="32" height="12" fill="#2a2a2a"/>
-            <rect x="10" y="9" width="12" height="10" fill="#60ef56"/>
-            <rect x="11" y="10" width="3" height="3" fill="#ffffff"/>
-            <rect x="18" y="10" width="3" height="3" fill="#ffffff"/>
-            <rect x="6" y="23" width="8" height="3" fill="#ff6f6f"/>
-            <rect x="18" y="23" width="8" height="3" fill="#ffd36f"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="6" fill="#60ef56"/>
+            <rect x="7" y="7" width="3" height="2" fill="#ffffff"/>
+            <rect x="14" y="7" width="3" height="2" fill="#ffffff"/>
+            <rect x="8" y="8" width="1" height="1" fill="#1a5518"/>
+            <rect x="15" y="8" width="1" height="1" fill="#1a5518"/>
+            <rect x="3" y="15" width="7" height="3" fill="#ff6f6f"/>
+            <rect x="14" y="15" width="7" height="3" fill="#ffd36f"/>
+            <rect x="2" y="4" width="8" height="1" fill="#4ea6ff"/>
+            <rect x="1" y="12" width="22" height="1" fill="#2f2f2f"/>
           </svg>
         `,
         shortDesc: "Cruces por carriles y ríos.",
@@ -472,13 +495,14 @@
         id: "galaga_1981",
         title: "GALAGA (1981)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#040913"/>
-            <rect x="13" y="20" width="6" height="7" fill="#5fd0ff"/>
-            <rect x="10" y="24" width="12" height="3" fill="#2b68b8"/>
-            <rect x="8" y="8" width="6" height="5" fill="#ff5a66"/>
-            <rect x="18" y="8" width="6" height="5" fill="#ffc84a"/>
-            <rect x="13" y="11" width="6" height="5" fill="#64f7b8"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="16" width="6" height="4" fill="#5fd0ff"/>
+            <rect x="8" y="19" width="8" height="2" fill="#2b68b8"/>
+            <rect x="5" y="5" width="6" height="4" fill="#ff5a66"/>
+            <rect x="13" y="5" width="6" height="4" fill="#ffc84a"/>
+            <rect x="9" y="8" width="6" height="4" fill="#64f7b8"/>
+            <rect x="10" y="12" width="4" height="2" fill="#ffe88d"/>
+            <rect x="11" y="2" width="2" height="2" fill="#eaf7ff"/>
           </svg>
         `,
         shortDesc: "Shooter vertical de oleadas.",
@@ -489,12 +513,14 @@
         id: "pacman_1980",
         title: "PAC-MAN (1980)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#020409"/>
-            <rect x="2" y="2" width="28" height="28" fill="none" stroke="#2f6fff" stroke-width="2"/>
-            <path d="M16 8a8 8 0 1 1 0 16L20 16Z" fill="#ffd531"/>
-            <rect x="24" y="13" width="2" height="2" fill="#ffd6a0"/>
-            <rect x="27" y="13" width="2" height="2" fill="#ffd6a0"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5a7 7 0 1 1 0 14l4-7Z" fill="#ffd531"/>
+            <rect x="15" y="8" width="6" height="6" fill="#ff6f6f"/>
+            <rect x="16" y="10" width="2" height="2" fill="#ffffff"/>
+            <rect x="19" y="10" width="2" height="2" fill="#ffffff"/>
+            <rect x="16" y="11" width="1" height="1" fill="#2a3c56"/>
+            <rect x="19" y="11" width="1" height="1" fill="#2a3c56"/>
+            <rect x="22" y="11" width="1" height="1" fill="#ffd6a0"/>
           </svg>
         `,
         shortDesc: "Laberinto clásico con fantasmas y power pellets.",
@@ -505,13 +531,11 @@
         id: "pong_1972",
         title: "PONG (1972)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect x="0" y="0" width="32" height="32" fill="#061024"/>
-            <rect x="15" y="2" width="2" height="28" fill="#8aa6d6"/>
-            <rect x="5" y="11" width="3" height="10" fill="#9dfd83"/>
-            <rect x="24" y="8" width="3" height="10" fill="#7fd2ff"/>
-            <rect x="14" y="15" width="4" height="4" fill="#f4f7ff"/>
-            <rect x="15" y="16" width="2" height="1" fill="#ffffff"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="11" y="2" width="2" height="20" fill="#8aa6d6"/>
+            <rect x="3" y="7" width="3" height="8" fill="#9dfd83"/>
+            <rect x="18" y="6" width="3" height="8" fill="#7fd2ff"/>
+            <rect x="11" y="11" width="2" height="2" fill="#f4f7ff"/>
           </svg>
         `,
         shortDesc: "Duelo arcade 1vCPU con rebotes clásicos.",
@@ -522,13 +546,13 @@
         id: "puzzle_bobble_1994",
         title: "PUZZLE BOBBLE (1994)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#111a4e"/>
-            <circle cx="10" cy="10" r="4" fill="#ff6b7a"/>
-            <circle cx="17" cy="9" r="4" fill="#6ea0ff"/>
-            <circle cx="23" cy="13" r="4" fill="#7df58d"/>
-            <rect x="12" y="22" width="8" height="6" fill="#65e88d"/>
-            <rect x="14" y="19" width="4" height="4" fill="#71d0ff"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" fill="#ff6b7a"/>
+            <circle cx="13" cy="7" r="3" fill="#6ea0ff"/>
+            <circle cx="17" cy="10" r="3" fill="#7df58d"/>
+            <rect x="9" y="16" width="6" height="4" fill="#65e88d"/>
+            <rect x="10" y="13" width="4" height="3" fill="#71d0ff"/>
+            <rect x="11" y="14" width="2" height="1" fill="#ebfff2"/>
           </svg>
         `,
         shortDesc: "Disparo de burbujas por color.",
@@ -539,13 +563,14 @@
         id: "space_invaders",
         title: "SPACE INVADERS (1978)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#02040a"/>
-            <rect x="9" y="7" width="14" height="8" fill="#7cff6b"/>
-            <rect x="7" y="10" width="2" height="4" fill="#7cff6b"/>
-            <rect x="23" y="10" width="2" height="4" fill="#7cff6b"/>
-            <rect x="10" y="18" width="12" height="2" fill="#7cff6b"/>
-            <rect x="14" y="21" width="4" height="6" fill="#f6fff6"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="7" y="4" width="10" height="2" fill="#7cff6b"/>
+            <rect x="6" y="6" width="12" height="4" fill="#7cff6b"/>
+            <rect x="5" y="7" width="1" height="3" fill="#7cff6b"/>
+            <rect x="18" y="7" width="1" height="3" fill="#7cff6b"/>
+            <rect x="8" y="13" width="8" height="2" fill="#7cff6b"/>
+            <rect x="11" y="16" width="2" height="5" fill="#f6fff6"/>
+            <rect x="11" y="1" width="2" height="1" fill="#e7fff1"/>
           </svg>
         `,
         shortDesc: "Shooter de enemigos por oleadas.",
@@ -556,14 +581,14 @@
         id: "tetris_1984",
         title: "TETRIS (1984)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" fill="#070911"/>
-            <rect x="6" y="7" width="6" height="6" fill="#56e5ff"/>
-            <rect x="12" y="7" width="6" height="6" fill="#ffe066"/>
-            <rect x="18" y="7" width="6" height="6" fill="#b57dff"/>
-            <rect x="9" y="13" width="6" height="6" fill="#66f08f"/>
-            <rect x="15" y="13" width="6" height="6" fill="#ff6b7a"/>
-            <rect x="12" y="19" width="6" height="6" fill="#6ea0ff"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="4" height="4" fill="#56e5ff"/>
+            <rect x="7" y="5" width="4" height="4" fill="#ffe066"/>
+            <rect x="11" y="5" width="4" height="4" fill="#b57dff"/>
+            <rect x="6" y="9" width="4" height="4" fill="#66f08f"/>
+            <rect x="10" y="9" width="4" height="4" fill="#ff6b7a"/>
+            <rect x="8" y="13" width="4" height="4" fill="#6ea0ff"/>
+            <rect x="4" y="6" width="2" height="1" fill="#dff7ff"/>
           </svg>
         `,
         shortDesc: "Puzzle de bloques atemporal.",
@@ -574,16 +599,15 @@
         id: "tron_1982",
         title: "TRON LIGHT CYCLES (1982)",
         iconSvg: `
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <rect x="0" y="0" width="32" height="32" fill="#050b1d"/>
-            <rect x="2" y="20" width="12" height="2" fill="#5ae8ff"/>
-            <rect x="2" y="17" width="2" height="3" fill="#5ae8ff"/>
-            <rect x="4" y="17" width="6" height="2" fill="#8ff3ff"/>
-            <rect x="9" y="15" width="3" height="2" fill="#5ae8ff"/>
-            <rect x="18" y="10" width="12" height="2" fill="#ff9f75"/>
-            <rect x="28" y="10" width="2" height="8" fill="#ff9f75"/>
-            <rect x="22" y="12" width="6" height="2" fill="#ffd2be"/>
-            <rect x="20" y="14" width="3" height="2" fill="#ff9f75"/>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="14" width="9" height="2" fill="#5ae8ff"/>
+            <rect x="2" y="11" width="2" height="3" fill="#5ae8ff"/>
+            <rect x="4" y="11" width="5" height="2" fill="#8ff3ff"/>
+            <rect x="7" y="9" width="3" height="2" fill="#5ae8ff"/>
+            <rect x="13" y="8" width="9" height="2" fill="#ff9f75"/>
+            <rect x="20" y="8" width="2" height="6" fill="#ff9f75"/>
+            <rect x="16" y="10" width="4" height="2" fill="#ffd2be"/>
+            <rect x="15" y="12" width="3" height="2" fill="#ff9f75"/>
           </svg>
         `,
         shortDesc: "Duelos neon dejando estelas mortales.",
@@ -623,8 +647,9 @@
     GAMES_CATALOG.forEach((game) => {
       const card = document.createElement("div");
       card.className = "game-card";
+      const iconClass = game.iconSvg ? "game-icon icon-svg" : "game-icon";
       card.innerHTML = `
-        <div class="game-icon">${game.iconSvg || game.icon}</div>
+        <div class="${iconClass}">${game.iconSvg || game.icon}</div>
         <div class="game-title">${game.title}</div>
         <div class="game-desc">${game.shortDesc}</div>
         <div style="text-align:center;"><span class="game-badge">${game.tags}</span></div>
