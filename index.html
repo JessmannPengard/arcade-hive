@@ -1,0 +1,653 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Arcade Hive | Catálogo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+      font-family: "Courier New", "Fira Code", monospace;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      overflow-x: hidden;
+      color: #f8dfc8;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0px, rgba(0, 0, 0, 0.2) 2px, transparent 2px, transparent 6px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 80, 40, 0.2);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .arcade-container {
+      max-width: 1400px;
+      width: 100%;
+      background: rgba(8, 12, 25, 0.65);
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 2.8rem;
+      border: 2px solid rgba(255, 100, 50, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 70, 30, 0.3), inset 0 1px 0 rgba(255, 255, 200, 0.1);
+      position: relative;
+      z-index: 3;
+    }
+
+    .cabecera {
+      text-align: center;
+      margin-bottom: 3rem;
+      border-bottom: 2px dashed #ff5e3a;
+      padding-bottom: 1.2rem;
+    }
+
+    .titulo-principal {
+      font-size: 3.2rem;
+      letter-spacing: 6px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #ffe6b0, #ff9a6e, #ff4d4d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 8px #ff6a3a, 0 0 18px #ff3a1a;
+    }
+
+    .subtitulo {
+      color: #f0c0a0;
+      font-size: 1.05rem;
+      margin-top: 0.6rem;
+      letter-spacing: 2px;
+      background: #0a0f1eaa;
+      display: inline-block;
+      padding: 0.2rem 1.4rem;
+      border-radius: 40px;
+    }
+
+    .descripcion-catalogo {
+      text-align: center;
+      color: #d9c8b2;
+      background: #01051070;
+      width: fit-content;
+      margin: 0 auto 2rem auto;
+      padding: 0.5rem 2rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      border-left: 3px solid #ff8744;
+      border-right: 3px solid #ff8744;
+      font-weight: bold;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 2rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .game-card {
+      background: linear-gradient(145deg, #101624, #080c18);
+      border-radius: 1.8rem;
+      padding: 1.4rem 1rem 1.8rem;
+      border: 1px solid #ff6a3a55;
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 200, 0.08);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 120, 70, 0.2), transparent);
+      transition: left 0.5s;
+      pointer-events: none;
+    }
+
+    .game-card:hover::before {
+      left: 100%;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: #ff9f6e;
+      box-shadow: 0 20px 28px -8px black, 0 0 18px rgba(255, 80, 40, 0.5);
+    }
+
+    .game-icon {
+      font-size: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem;
+      border-radius: 20px;
+      padding: 0.6rem;
+      background: #12192c;
+      border: 1px solid #ff874466;
+    }
+
+    .game-icon svg {
+      width: 64px;
+      height: 64px;
+      image-rendering: pixelated;
+      shape-rendering: crispEdges;
+    }
+
+    .game-title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ffcf9a, #ffaa77);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .game-desc {
+      color: #bcb8ad;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 0 0.5rem;
+      margin: 0.8rem 0;
+      line-height: 1.3;
+    }
+
+    .game-badge {
+      display: inline-block;
+      background: #ff4d2e30;
+      border-radius: 30px;
+      padding: 0.2rem 1rem;
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: #ffae88;
+      letter-spacing: 1px;
+      border: 1px solid #ff7640;
+      margin-top: 0.5rem;
+    }
+
+    .btn-jugar {
+      background: #1e1f2e;
+      border: 1px solid #ff8555;
+      color: #ffbc8c;
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      border-radius: 60px;
+      width: 80%;
+      margin: 1rem auto 0;
+      display: block;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-jugar:hover {
+      background: #ff7b46;
+      color: #0a0300;
+      border-color: #ffccaa;
+      box-shadow: 0 0 12px #ff7744;
+      transform: scale(0.98);
+    }
+
+    .modal-game {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #0b0f1c;
+      width: 90%;
+      max-width: 1000px;
+      height: 80%;
+      max-height: 85vh;
+      border-radius: 2rem;
+      border: 3px ridge #ff8350;
+      box-shadow: 0 0 0 4px #0a0415, 0 0 0 8px #ff562070, 0 20px 40px black;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid #ff7445;
+      background: linear-gradient(180deg, #191222, #100c19);
+    }
+
+    .modal-header h2 {
+      color: #ffc8a6;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .close-modal {
+      background: transparent;
+      border: 1px solid #ff8d61;
+      color: #ffb896;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .close-modal:hover {
+      background: #ff7640;
+      color: #190700;
+    }
+
+    .game-iframe-container {
+      flex: 1;
+      background: #050812;
+      padding: 0.8rem;
+    }
+
+    .game-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #ff744566;
+      border-radius: 0.8rem;
+      background: #000;
+    }
+
+    .modal-footer {
+      font-size: 0.8rem;
+      text-align: center;
+      color: #d4b39a;
+      padding: 0.6rem 0.8rem;
+      border-top: 1px solid #ff744544;
+      background: #0f1220;
+    }
+
+    footer {
+      margin-top: 0.8rem;
+      text-align: center;
+      color: #cfb7a3;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 1rem;
+      }
+
+      .arcade-container {
+        padding: 1.2rem 1rem 1.6rem;
+        border-radius: 1.4rem;
+      }
+
+      .titulo-principal {
+        font-size: 2rem;
+      }
+
+      .game-title {
+        font-size: 1.35rem;
+      }
+
+      .modal-game {
+        align-items: stretch;
+      }
+
+      .modal-content {
+        width: min(96vw, 1000px);
+        height: calc(100dvh - 1rem);
+        max-height: calc(100dvh - 1rem);
+        margin: 0.5rem auto;
+        border-radius: 1.2rem;
+      }
+
+      .game-iframe-container {
+        padding: 0.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="arcade-container">
+    <div class="cabecera">
+      <h1 class="titulo-principal">ARCADE HIVE</h1>
+      <div class="subtitulo">CLÁSICOS REIMAGINADOS | INSERT COIN</div>
+    </div>
+
+    <div class="descripcion-catalogo">
+      Selecciona un cartucho.
+    </div>
+
+    <div class="games-grid" id="gamesCatalog"></div>
+
+    <footer>
+      RETRO ARCADE HUB | Inspirado en salones de los 80/90.
+    </footer>
+  </div>
+
+  <div id="gameModal" class="modal-game">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalGameTitle">SPACE INVADERS</h2>
+        <button class="close-modal" id="closeModalBtn" type="button">&times;</button>
+      </div>
+      <div class="game-iframe-container">
+        <iframe id="gameIframe" class="game-frame" title="Juego en modal"></iframe>
+      </div>
+      <div class="modal-footer">
+        Controles nativos del juego. Pulsa ESC o X para cerrar la ventana.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAMES_CATALOG = [
+      {
+        id: "arkanoid_1986",
+        title: "ARKANOID (1986)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#061024"/>
+            <rect x="3" y="6" width="8" height="4" fill="#ff7a66"/>
+            <rect x="11" y="6" width="8" height="4" fill="#ffd06a"/>
+            <rect x="19" y="6" width="10" height="4" fill="#71d6ff"/>
+            <rect x="4" y="22" width="24" height="3" fill="#d6dcef"/>
+            <rect x="14" y="16" width="4" height="4" fill="#ffffff"/>
+          </svg>
+        `,
+        shortDesc: "Rompeladrillos con power-ups.",
+        tags: "breakout | powerups",
+        gameURL: "games/arkanoid/index.html"
+      },
+      {
+        id: "bubble_bobble_1986",
+        title: "BUBBLE BOBBLE (1986)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#141d62"/>
+            <rect x="8" y="8" width="16" height="14" fill="#67f27a"/>
+            <rect x="10" y="10" width="3" height="3" fill="#ffffff"/>
+            <rect x="19" y="10" width="3" height="3" fill="#ffffff"/>
+            <rect x="12" y="14" width="8" height="3" fill="#8fe6ff"/>
+            <rect x="7" y="20" width="6" height="3" fill="#67f27a"/>
+            <rect x="19" y="20" width="6" height="3" fill="#67f27a"/>
+            <circle cx="24" cy="7" r="3" fill="#9de9ff"/>
+          </svg>
+        `,
+        shortDesc: "Plataformas de una pantalla, burbujas y enemigos por rondas.",
+        tags: "platform | single-screen",
+        gameURL: "games/bubble-bobble/index.html"
+      },
+      {
+        id: "digdug_1982",
+        title: "DIG DUG (1982)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#6f3f1b"/>
+            <rect x="2" y="4" width="28" height="8" fill="#875025"/>
+            <rect x="6" y="14" width="10" height="10" fill="#68a1ff"/>
+            <rect x="16" y="17" width="8" height="3" fill="#ffe8a2"/>
+            <rect x="22" y="14" width="6" height="8" fill="#f47b64"/>
+            <rect x="12" y="24" width="14" height="3" fill="#0e1d34"/>
+          </svg>
+        `,
+        shortDesc: "Excava túneles y derrota enemigos.",
+        tags: "digging | action",
+        gameURL: "games/dig-dug/index.html"
+      },
+      {
+        id: "donkey_kong_1981",
+        title: "DONKEY KONG (1981)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#100d22"/>
+            <rect x="3" y="7" width="26" height="3" fill="#ff4a6a"/>
+            <rect x="6" y="19" width="20" height="3" fill="#ff4a6a"/>
+            <rect x="10" y="10" width="10" height="8" fill="#8b4f2d"/>
+            <rect x="19" y="9" width="5" height="6" fill="#f9c27f"/>
+            <rect x="4" y="23" width="8" height="7" fill="#9b5d2f"/>
+            <rect x="5" y="25" width="6" height="2" fill="#d59557"/>
+          </svg>
+        `,
+        shortDesc: "Plataformas y barriles.",
+        tags: "platform | arcade",
+        gameURL: "games/donkey-kong/index.html"
+      },
+      {
+        id: "frogger_1981",
+        title: "FROGGER (1981)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#1d487d"/>
+            <rect y="20" width="32" height="12" fill="#2a2a2a"/>
+            <rect x="10" y="9" width="12" height="10" fill="#60ef56"/>
+            <rect x="11" y="10" width="3" height="3" fill="#ffffff"/>
+            <rect x="18" y="10" width="3" height="3" fill="#ffffff"/>
+            <rect x="6" y="23" width="8" height="3" fill="#ff6f6f"/>
+            <rect x="18" y="23" width="8" height="3" fill="#ffd36f"/>
+          </svg>
+        `,
+        shortDesc: "Cruces por carriles y ríos.",
+        tags: "crossing | timing",
+        gameURL: "games/frogger/index.html"
+      },
+      {
+        id: "galaga_1981",
+        title: "GALAGA (1981)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#040913"/>
+            <rect x="13" y="20" width="6" height="7" fill="#5fd0ff"/>
+            <rect x="10" y="24" width="12" height="3" fill="#2b68b8"/>
+            <rect x="8" y="8" width="6" height="5" fill="#ff5a66"/>
+            <rect x="18" y="8" width="6" height="5" fill="#ffc84a"/>
+            <rect x="13" y="11" width="6" height="5" fill="#64f7b8"/>
+          </svg>
+        `,
+        shortDesc: "Shooter vertical de oleadas.",
+        tags: "shootemup | waves",
+        gameURL: "games/galaga/index.html"
+      },
+      {
+        id: "pacman_1980",
+        title: "PAC-MAN (1980)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#020409"/>
+            <rect x="2" y="2" width="28" height="28" fill="none" stroke="#2f6fff" stroke-width="2"/>
+            <path d="M16 8a8 8 0 1 1 0 16L20 16Z" fill="#ffd531"/>
+            <rect x="24" y="13" width="2" height="2" fill="#ffd6a0"/>
+            <rect x="27" y="13" width="2" height="2" fill="#ffd6a0"/>
+          </svg>
+        `,
+        shortDesc: "Laberinto clásico con fantasmas y power pellets.",
+        tags: "maze | score chase",
+        gameURL: "games/pac-man/index.html"
+      },
+      {
+        id: "pong_1972",
+        title: "PONG (1972)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="0" y="0" width="32" height="32" fill="#061024"/>
+            <rect x="15" y="2" width="2" height="28" fill="#8aa6d6"/>
+            <rect x="5" y="11" width="3" height="10" fill="#9dfd83"/>
+            <rect x="24" y="8" width="3" height="10" fill="#7fd2ff"/>
+            <rect x="14" y="15" width="4" height="4" fill="#f4f7ff"/>
+            <rect x="15" y="16" width="2" height="1" fill="#ffffff"/>
+          </svg>
+        `,
+        shortDesc: "Duelo arcade 1vCPU con rebotes clásicos.",
+        tags: "sports | reflex",
+        gameURL: "games/pong/index.html"
+      },
+      {
+        id: "puzzle_bobble_1994",
+        title: "PUZZLE BOBBLE (1994)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#111a4e"/>
+            <circle cx="10" cy="10" r="4" fill="#ff6b7a"/>
+            <circle cx="17" cy="9" r="4" fill="#6ea0ff"/>
+            <circle cx="23" cy="13" r="4" fill="#7df58d"/>
+            <rect x="12" y="22" width="8" height="6" fill="#65e88d"/>
+            <rect x="14" y="19" width="4" height="4" fill="#71d0ff"/>
+          </svg>
+        `,
+        shortDesc: "Disparo de burbujas por color.",
+        tags: "match | arcade",
+        gameURL: "games/puzzle-bobble/index.html"
+      },
+      {
+        id: "space_invaders",
+        title: "SPACE INVADERS (1978)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#02040a"/>
+            <rect x="9" y="7" width="14" height="8" fill="#7cff6b"/>
+            <rect x="7" y="10" width="2" height="4" fill="#7cff6b"/>
+            <rect x="23" y="10" width="2" height="4" fill="#7cff6b"/>
+            <rect x="10" y="18" width="12" height="2" fill="#7cff6b"/>
+            <rect x="14" y="21" width="4" height="6" fill="#f6fff6"/>
+          </svg>
+        `,
+        shortDesc: "Shooter de enemigos por oleadas.",
+        tags: "shooter | aliens",
+        gameURL: "games/space-invaders/index.html"
+      },
+      {
+        id: "tetris_1984",
+        title: "TETRIS (1984)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" fill="#070911"/>
+            <rect x="6" y="7" width="6" height="6" fill="#56e5ff"/>
+            <rect x="12" y="7" width="6" height="6" fill="#ffe066"/>
+            <rect x="18" y="7" width="6" height="6" fill="#b57dff"/>
+            <rect x="9" y="13" width="6" height="6" fill="#66f08f"/>
+            <rect x="15" y="13" width="6" height="6" fill="#ff6b7a"/>
+            <rect x="12" y="19" width="6" height="6" fill="#6ea0ff"/>
+          </svg>
+        `,
+        shortDesc: "Puzzle de bloques atemporal.",
+        tags: "puzzle | blocks",
+        gameURL: "games/tetris/index.html"
+      },
+      {
+        id: "tron_1982",
+        title: "TRON LIGHT CYCLES (1982)",
+        iconSvg: `
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="0" y="0" width="32" height="32" fill="#050b1d"/>
+            <rect x="2" y="20" width="12" height="2" fill="#5ae8ff"/>
+            <rect x="2" y="17" width="2" height="3" fill="#5ae8ff"/>
+            <rect x="4" y="17" width="6" height="2" fill="#8ff3ff"/>
+            <rect x="9" y="15" width="3" height="2" fill="#5ae8ff"/>
+            <rect x="18" y="10" width="12" height="2" fill="#ff9f75"/>
+            <rect x="28" y="10" width="2" height="8" fill="#ff9f75"/>
+            <rect x="22" y="12" width="6" height="2" fill="#ffd2be"/>
+            <rect x="20" y="14" width="3" height="2" fill="#ff9f75"/>
+          </svg>
+        `,
+        shortDesc: "Duelos neon dejando estelas mortales.",
+        tags: "duel | neon",
+        gameURL: "games/tron/index.html"
+      }
+    ];
+
+    const gridContainer = document.getElementById("gamesCatalog");
+    const modal = document.getElementById("gameModal");
+    const modalTitle = document.getElementById("modalGameTitle");
+    const gameFrame = document.getElementById("gameIframe");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const IS_FILE_PROTOCOL = window.location.protocol === "file:";
+
+    function resolveGameUrl(gameUrl) {
+      if (!IS_FILE_PROTOCOL) return gameUrl;
+      return `http://localhost/si/${gameUrl}`;
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+      gameFrame.removeAttribute("src");
+      gameFrame.removeAttribute("srcdoc");
+    }
+
+    function openGame(gameData) {
+      modalTitle.innerText = gameData.title;
+      if (gameData.gameURL) {
+        gameFrame.src = resolveGameUrl(gameData.gameURL);
+      } else {
+        gameFrame.srcdoc = gameData.gameHTML;
+      }
+      modal.style.display = "flex";
+    }
+
+    GAMES_CATALOG.forEach((game) => {
+      const card = document.createElement("div");
+      card.className = "game-card";
+      card.innerHTML = `
+        <div class="game-icon">${game.iconSvg || game.icon}</div>
+        <div class="game-title">${game.title}</div>
+        <div class="game-desc">${game.shortDesc}</div>
+        <div style="text-align:center;"><span class="game-badge">${game.tags}</span></div>
+        <button class="btn-jugar" data-id="${game.id}" type="button">JUGAR AHORA</button>
+      `;
+
+      const btn = card.querySelector(".btn-jugar");
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openGame(game);
+      });
+
+      gridContainer.appendChild(card);
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.style.display === "flex") closeModal();
+    });
+  </script>
+</body>
+
+</html>

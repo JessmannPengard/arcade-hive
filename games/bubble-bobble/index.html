@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bubble Bobble (1986)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      background: radial-gradient(circle at 30% 18%, #111936, #080b17 55%, #05070d);
+      color: #f8dcc2;
+      font-family: "Courier New", monospace;
+    }
+    .layout {
+      width: min(920px, 100%);
+      max-height: 100%;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      gap: 10px;
+    }
+    .help { text-align: center; font-size: 0.88rem; color: #f2c39f; }
+    .screen {
+      border-radius: 12px;
+      border: 1px solid rgba(255, 150, 98, 0.45);
+      background: #0a1227;
+      padding: 10px;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+    }
+    #game {
+      display: block;
+      width: min(100%, calc((100dvh - 226px) * 1));
+      max-height: calc(100dvh - 226px);
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 162, 119, 0.35);
+      background: #050913;
+    }
+    .hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .hud span {
+      text-align: center;
+      padding: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 123, 74, 0.55);
+      background: rgba(16, 25, 48, 0.82);
+      color: #ffd9c0;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .touch-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .ctrl {
+      border: 1px solid #ff8858;
+      border-radius: 999px;
+      padding: 10px;
+      background: linear-gradient(180deg, #232544, #171c32);
+      color: #ffd0b2;
+      font-size: 0.95rem;
+      font-weight: 700;
+      touch-action: manipulation;
+    }
+    .ctrl.fire { background: linear-gradient(180deg, #6f2f16, #4a200d); }
+    @media (max-width: 680px) { .hud { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <p class="help">Mover: A/D o flechas | Saltar: W/↑ | Burbuja: Espacio | Pausa: P | Reiniciar: R</p>
+    <div class="screen">
+      <canvas id="game" width="560" height="560" aria-label="Juego Bubble Bobble"></canvas>
+    </div>
+    <div class="hud">
+      <span id="score">Puntos: 0</span>
+      <span id="best">Record: 0</span>
+      <span id="lives">Vidas: 3</span>
+      <span id="level">Nivel: 1</span>
+      <span id="enemies">Enemigos: 0</span>
+    </div>
+    <div class="touch-controls" aria-label="Controles tactiles">
+      <button id="btn-left" class="ctrl" type="button">LEFT</button>
+      <button id="btn-fire" class="ctrl fire" type="button">BUBBLE</button>
+      <button id="btn-right" class="ctrl" type="button">RIGHT</button>
+      <button id="btn-jump" class="ctrl" type="button" style="grid-column: 2 / 3;">JUMP</button>
+    </div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
